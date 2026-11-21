@@ -30,11 +30,26 @@ if (-not (Test-Path $DepotTools)) {
 Write-Host "==> Preparing build environment..." -ForegroundColor Cyan
 $env:PATH = "$DepotTools;$env:PATH"
 $env:DEPOT_TOOLS_WIN_TOOLCHAIN = "0"
-if (Test-Path "C:\Program Files\Microsoft Visual Studio\18\Community") {
-    $env:vs2022_install = "C:\Program Files\Microsoft Visual Studio\18\Community"
+
+$vsPath = $null
+if (Test-Path "D:\Visual Studio") {
+    $vsPath = "D:\Visual Studio"
+} elseif (Test-Path "C:\Program Files\Microsoft Visual Studio\18\Community") {
+    $vsPath = "C:\Program Files\Microsoft Visual Studio\18\Community"
+} elseif (Test-Path "C:\Program Files\Microsoft Visual Studio\2022\Community") {
+    $vsPath = "C:\Program Files\Microsoft Visual Studio\2022\Community"
 }
+
+if ($vsPath) {
+    $env:vs2026_install = $vsPath
+    $env:vs2022_install = $vsPath
+    Write-Host "  -> Using Visual Studio from: $vsPath" -ForegroundColor Gray
+}
+
 if (Test-Path "D:\Windows Kits\10") {
     $env:WINDOWSSDKDIR = "D:\Windows Kits\10"
+} elseif (Test-Path "C:\Program Files (x86)\Windows Kits\10") {
+    $env:WINDOWSSDKDIR = "C:\Program Files (x86)\Windows Kits\10"
 }
 
 # 1. Apply patches & branding
