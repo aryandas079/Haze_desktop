@@ -19,7 +19,7 @@
 
 ## Overview
 
-**Haze** is a bespoke, high-performance desktop web browser built by applying custom branding, UX simplifications, and feature patches directly onto the native **Chromium source engine**.
+**Haze Browser** is a bespoke, high-performance desktop web browser built by applying custom branding, UX simplifications, and feature patches directly onto the native **Chromium source engine**.
 
 Rather than relying on embedded wrappers or WebView containers, Haze compiles directly against Chromium's native rendering (`Blink`) and JavaScript (`V8`) engines, giving it full Web standards compliance, native hardware acceleration, extension compatibility, and maximum browsing performance.
 
